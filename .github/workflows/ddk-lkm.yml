@@ -1,6 +1,23 @@
 name: DDK Build Kernel Module
 
 on:
+  workflow_dispatch:
+    inputs:
+      kmi:
+        description: 'KMI version'
+        required: true
+        default: 'android13-5.15'
+        type: string
+      ddk_release:
+        description: 'DDK release version'
+        required: false
+        default: '20250825'
+        type: string
+      module_name:
+        description: 'Kernel module name (without .ko extension)'
+        required: false
+        default: 'android-wuwa'
+        type: string
   workflow_call:
     inputs:
       kmi:
